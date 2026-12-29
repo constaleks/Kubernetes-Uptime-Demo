@@ -99,7 +99,7 @@ Things I break on purpose to see how Kubernetes reacts. Results are added as I g
 | Experiment                            | What I expect                                   | Result                                                      |
 | ------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------- |
 | Delete one `api` pod                  | A new pod replaces it, the API stays available  | New pod appeared within seconds, the other two kept running |
-| Delete the `db` pod                   | It comes back with the same data                | –                                                           |
+| Delete the `db` pod                   | It comes back with the same data                | db-0 came back with the same name and data                  |
 | Deploy an image that doesn't exist    | Old pods keep running, a rollback fixes it      | –                                                           |
 | Stop the database                     | `api` pods become "not ready" but don't restart | –                                                           |
 | Delete the `queue` pod during a check | The running check finishes before the pod stops | –                                                           |
@@ -109,7 +109,7 @@ Things I break on purpose to see how Kubernetes reacts. Results are added as I g
 - [x] Production images in Subscription-Platform-Demo
 - [x] Local cluster with kind
 - [x] `api` Deployment + Service
-- [ ] PostgreSQL and Redis with persistent storage
+- [x] PostgreSQL and Redis with persistent storage
 - [ ] ConfigMaps and Secrets
 - [ ] Migration Job
 - [ ] Queue workers, scheduler and Reverb

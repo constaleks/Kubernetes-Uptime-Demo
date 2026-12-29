@@ -5,3 +5,7 @@ resources:
     - namespace.yaml
     - api/deployment.yaml
     - api/service.yaml
+    - db/statefulset.yaml
+    - db/service.yaml
+    - redis/statefulset.yaml
+    - redis/service.yaml
