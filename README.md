@@ -96,19 +96,19 @@ make down     # delete the cluster
 
 Things I break on purpose to see how Kubernetes reacts. Results are added as I go.
 
-| Experiment                            | What I expect                                   | Result |
-| ------------------------------------- | ----------------------------------------------- | ------ |
-| Delete one `api` pod                  | A new pod replaces it, the API stays available  | –      |
-| Delete the `db` pod                   | It comes back with the same data                | –      |
-| Deploy an image that doesn't exist    | Old pods keep running, a rollback fixes it      | –      |
-| Stop the database                     | `api` pods become "not ready" but don't restart | –      |
-| Delete the `queue` pod during a check | The running check finishes before the pod stops | –      |
+| Experiment                            | What I expect                                   | Result                                                      |
+| ------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------- |
+| Delete one `api` pod                  | A new pod replaces it, the API stays available  | New pod appeared within seconds, the other two kept running |
+| Delete the `db` pod                   | It comes back with the same data                | –                                                           |
+| Deploy an image that doesn't exist    | Old pods keep running, a rollback fixes it      | –                                                           |
+| Stop the database                     | `api` pods become "not ready" but don't restart | –                                                           |
+| Delete the `queue` pod during a check | The running check finishes before the pod stops | –                                                           |
 
 ## Roadmap
 
 - [x] Production images in Subscription-Platform-Demo
 - [x] Local cluster with kind
-- [ ] `api` Deployment + Service
+- [x] `api` Deployment + Service
 - [ ] PostgreSQL and Redis with persistent storage
 - [ ] ConfigMaps and Secrets
 - [ ] Migration Job
