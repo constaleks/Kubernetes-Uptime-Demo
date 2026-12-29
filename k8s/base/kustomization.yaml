@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: uptime
 resources:
     - namespace.yaml
+    - configmap.yaml
     - api/deployment.yaml
     - api/service.yaml
     - db/statefulset.yaml

@@ -110,7 +110,7 @@ Things I break on purpose to see how Kubernetes reacts. Results are added as I g
 - [x] Local cluster with kind
 - [x] `api` Deployment + Service
 - [x] PostgreSQL and Redis with persistent storage
-- [ ] ConfigMaps and Secrets
+- [x] ConfigMaps and Secrets
 - [ ] Migration Job
 - [ ] Queue workers, scheduler and Reverb
 - [ ] Frontend + Gateway API

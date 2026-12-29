@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: app-config
+data:
+    APP_NAME: Uptime
+    APP_ENV: production
+    APP_DEBUG: 'false'
+    APP_URL: http://uptime.test
+    FRONTEND_URL: http://uptime.test
+    LOG_CHANNEL: stderr
+    TELESCOPE_ENABLED: 'false'
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_PORT: '5432'
+    REDIS_HOST: redis
+    CACHE_STORE: redis
+    QUEUE_CONNECTION: redis
+    SESSION_DRIVER: redis
+    SANCTUM_STATEFUL_DOMAINS: uptime.test
