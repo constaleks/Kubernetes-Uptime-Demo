@@ -10,3 +10,4 @@ resources:
     - db/service.yaml
     - redis/statefulset.yaml
     - redis/service.yaml
+    - migrate/job.yaml

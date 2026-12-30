@@ -96,13 +96,13 @@ make down     # delete the cluster
 
 Things I break on purpose to see how Kubernetes reacts. Results are added as I go.
 
-| Experiment                            | What I expect                                   | Result                                                      |
-| ------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------- |
-| Delete one `api` pod                  | A new pod replaces it, the API stays available  | New pod appeared within seconds, the other two kept running |
-| Delete the `db` pod                   | It comes back with the same data                | db-0 came back with the same name and data                  |
-| Deploy an image that doesn't exist    | Old pods keep running, a rollback fixes it      | –                                                           |
-| Stop the database                     | `api` pods become "not ready" but don't restart | –                                                           |
-| Delete the `queue` pod during a check | The running check finishes before the pod stops | –                                                           |
+| Experiment                            | What I expect                                   | Result                                                                                                      |
+| ------------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Delete one `api` pod                  | A new pod replaces it, the API stays available  | New pod appeared within seconds, the other two kept running                                                 |
+| Delete the `db` pod                   | It comes back with the same data                | db-0 came back with the same name and data                                                                  |
+| Deploy an image that doesn't exist    | Old pods keep running, a rollback fixes it      | The new pod got stuck on ImagePullBackOff, the 3 old pods kept running. rollout undo removed the broken one |
+| Stop the database                     | `api` pods become "not ready" but don't restart | `api` pods became "not ready" without restarting, and recovered on their own when the database came back    |
+| Delete the `queue` pod during a check | The running check finishes before the pod stops | –                                                                                                           |
 
 ## Roadmap
 
@@ -111,7 +111,7 @@ Things I break on purpose to see how Kubernetes reacts. Results are added as I g
 - [x] `api` Deployment + Service
 - [x] PostgreSQL and Redis with persistent storage
 - [x] ConfigMaps and Secrets
-- [ ] Migration Job
+- [x] Migration Job
 - [ ] Queue workers, scheduler and Reverb
 - [ ] Frontend + Gateway API
 - [ ] Health probes and resource limits
