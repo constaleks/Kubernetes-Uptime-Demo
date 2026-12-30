@@ -112,7 +112,7 @@ Things I break on purpose to see how Kubernetes reacts. Results are added as I g
 - [x] PostgreSQL and Redis with persistent storage
 - [x] ConfigMaps and Secrets
 - [x] Migration Job
-- [ ] Queue workers, scheduler and Reverb
+- [x] Queue workers, scheduler and Reverb
 - [ ] Frontend + Gateway API
 - [ ] Health probes and resource limits
 - [ ] Autoscaling for `api`

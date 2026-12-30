@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: reverb
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            app: reverb
+    template:
+        metadata:
+            labels:
+                app: reverb
+        spec:
+            containers:
+                - name: reverb
+                  image: uptime-backend-cli:0.1.0
+                  args: ['php', 'artisan', 'reverb:start', '--host=0.0.0.0', '--port=8080']
+                  ports:
+                      - name: http
+                        containerPort: 8080
+                  envFrom:
+                      - configMapRef:
+                            name: app-config
+                      - secretRef:
+                            name: app-secret
+                  readinessProbe:
+                      httpGet:
+                          path: /up
+                          port: http
+                  livenessProbe:
+                      httpGet:
+                          path: /up
+                          port: http
+                      initialDelaySeconds: 20

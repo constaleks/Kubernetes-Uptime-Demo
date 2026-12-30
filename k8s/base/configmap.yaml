@@ -18,3 +18,10 @@ data:
     QUEUE_CONNECTION: redis
     SESSION_DRIVER: redis
     SANCTUM_STATEFUL_DOMAINS: uptime.test
+    BROADCAST_CONNECTION: reverb
+    REVERB_APP_ID: uptime
+    REVERB_APP_KEY: uptime-key
+    REVERB_HOST: reverb
+    REVERB_PORT: '8080'
+    REVERB_SCHEME: http
+    REVERB_ALLOWED_ORIGINS: uptime.test
