@@ -17,6 +17,12 @@ spec:
                         - name: scheduler
                           image: uptime-backend-cli:0.1.0
                           args: ['php', 'artisan', 'schedule:run']
+                          resources:
+                              requests:
+                                  cpu: 50m
+                                  memory: 128Mi
+                              limits:
+                                  memory: 256Mi
                           envFrom:
                               - configMapRef:
                                     name: app-config

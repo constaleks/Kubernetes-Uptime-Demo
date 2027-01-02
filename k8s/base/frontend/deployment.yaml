@@ -18,7 +18,18 @@ spec:
                   ports:
                       - name: http
                         containerPort: 8080
+                  resources:
+                      requests:
+                          cpu: 10m
+                          memory: 32Mi
+                      limits:
+                          memory: 128Mi
                   readinessProbe:
                       httpGet:
                           path: /
                           port: http
+                  livenessProbe:
+                      httpGet:
+                          path: /
+                          port: http
+                      initialDelaySeconds: 10
