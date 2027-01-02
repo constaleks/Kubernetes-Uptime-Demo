@@ -4,3 +4,6 @@ namespace: uptime
 resources:
     - ../../base
     - secret.yaml
+    - mailpit.yaml
+patches:
+    - path: config.yaml

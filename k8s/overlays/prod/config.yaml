@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: app-config
+data:
+    APP_URL: https://uptime.example.com
+    FRONTEND_URL: https://uptime.example.com
+    SANCTUM_STATEFUL_DOMAINS: uptime.example.com
+    REVERB_ALLOWED_ORIGINS: uptime.example.com
+    LOG_LEVEL: warning

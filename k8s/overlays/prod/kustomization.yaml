@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: uptime
+resources:
+    - ../../base
+    - secret.yaml
+replicas:
+    - name: frontend
+      count: 3
+patches:
+    - path: config.yaml
+    - path: hpa.yaml
+    - path: httproute.yaml

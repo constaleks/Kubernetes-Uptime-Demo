@@ -116,7 +116,7 @@ Things I break on purpose to see how Kubernetes reacts. Results are added as I g
 - [x] Frontend + Gateway API
 - [x] Health probes and resource limits
 - [x] Autoscaling for `api`
-- [ ] Kustomize overlays for dev and prod
+- [x] Kustomize overlays for dev and prod
 - [ ] GitHub Action that validates the manifests
 
 ## Disclaimer
