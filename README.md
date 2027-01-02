@@ -115,7 +115,7 @@ Things I break on purpose to see how Kubernetes reacts. Results are added as I g
 - [x] Queue workers, scheduler and Reverb
 - [x] Frontend + Gateway API
 - [x] Health probes and resource limits
-- [ ] Autoscaling for `api`
+- [x] Autoscaling for `api`
 - [ ] Kustomize overlays for dev and prod
 - [ ] GitHub Action that validates the manifests
 
