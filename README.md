@@ -113,7 +113,7 @@ Things I break on purpose to see how Kubernetes reacts. Results are added as I g
 - [x] ConfigMaps and Secrets
 - [x] Migration Job
 - [x] Queue workers, scheduler and Reverb
-- [ ] Frontend + Gateway API
+- [x] Frontend + Gateway API
 - [ ] Health probes and resource limits
 - [ ] Autoscaling for `api`
 - [ ] Kustomize overlays for dev and prod

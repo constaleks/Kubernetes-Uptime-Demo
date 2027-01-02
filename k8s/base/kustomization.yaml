@@ -15,3 +15,7 @@ resources:
     - scheduler/cronjob.yaml
     - reverb/deployment.yaml
     - reverb/service.yaml
+    - frontend/deployment.yaml
+    - frontend/service.yaml
+    - gateway/gateway.yaml
+    - gateway/httproute.yaml
